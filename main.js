@@ -61,18 +61,27 @@ function addBox(parent, x, y, z, sx, sy, sz, color, rotation = 0) {
 }
 
 function addIslandLayer(points, color, y, depth = 0.45) {
+  // Use a single flat polygon instead of ExtrudeGeometry.
+  // This avoids long, thin side-face artifacts on some integrated GPUs.
   const shape = new THREE.Shape();
   shape.moveTo(points[0][0], points[0][1]);
-  for (let i = 1; i < points.length; i++) shape.lineTo(points[i][0], points[i][1]);
+  for (let i = 1; i < points.length; i++) {
+    shape.lineTo(points[i][0], points[i][1]);
+  }
   shape.closePath();
-  const geometry = new THREE.ExtrudeGeometry(shape, {
-    depth,
-    bevelEnabled: false,
-    curveSegments: 1
-  });
+
+  const geometry = new THREE.ShapeGeometry(shape);
   geometry.rotateX(-Math.PI / 2);
-  const mesh = new THREE.Mesh(geometry, makeMaterial(color));
-  mesh.position.y = y;
+
+  const material = new THREE.MeshStandardMaterial({
+    color,
+    roughness: 1,
+    flatShading: false,
+    side: THREE.DoubleSide
+  });
+  const mesh = new THREE.Mesh(geometry, material);
+  // Keep the former top surface height while removing the extrusion sides.
+  mesh.position.y = y + depth;
   mesh.castShadow = false;
   mesh.receiveShadow = false;
   world.add(mesh);
