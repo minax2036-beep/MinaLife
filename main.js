@@ -14,14 +14,14 @@ const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 180);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// Disable shadow maps for compatibility with low-end / integrated GPUs.
+renderer.shadowMap.enabled = false;
 root.appendChild(renderer.domElement);
 
 scene.add(new THREE.HemisphereLight(0xe6fbff, 0x82935b, 2.15));
 const sun = new THREE.DirectionalLight(0xfff0ce, 2.0);
 sun.position.set(-18, 28, 16);
-sun.castShadow = true;
+sun.castShadow = false;
 sun.shadow.mapSize.set(1024, 1024);
 sun.shadow.camera.near = 1;
 sun.shadow.camera.far = 75;
@@ -54,8 +54,8 @@ function addBox(parent, x, y, z, sx, sy, sz, color, rotation = 0) {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), makeMaterial(color));
   mesh.position.set(x, y, z);
   mesh.rotation.y = rotation;
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
+  mesh.castShadow = false;
+  mesh.receiveShadow = false;
   parent.add(mesh);
   return mesh;
 }
@@ -73,8 +73,8 @@ function addIslandLayer(points, color, y, depth = 0.45) {
   geometry.rotateX(-Math.PI / 2);
   const mesh = new THREE.Mesh(geometry, makeMaterial(color));
   mesh.position.y = y;
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
+  mesh.castShadow = false;
+  mesh.receiveShadow = false;
   world.add(mesh);
   return mesh;
 }
@@ -139,7 +139,7 @@ function addPalm(x, z, scale = 1, lean = 0) {
   );
   trunk.position.y = 1.35;
   trunk.rotation.z = -0.08;
-  trunk.castShadow = true;
+  trunk.castShadow = false;
   palm.add(trunk);
 
   const crownY = 2.68;
@@ -153,7 +153,7 @@ function addPalm(x, z, scale = 1, lean = 0) {
     leaf.rotation.z = Math.PI / 2.6;
     leaf.rotation.y = -angle;
     leaf.scale.y = 1;
-    leaf.castShadow = true;
+    leaf.castShadow = false;
     palm.add(leaf);
   }
   const coconuts = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), makeMaterial(0x76502e));
