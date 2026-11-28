@@ -120,7 +120,7 @@ for (let i = 0; i < patches.length; i++) {
     new THREE.MeshStandardMaterial({ color: grassPatchColors[i % grassPatchColors.length], roughness: 1 })
   );
   patch.rotation.x = -Math.PI / 2;
-  patch.position.set(x, 0.795, z);
+  patch.position.set(x, 0.86, z);
   world.add(patch);
 }
 
@@ -185,7 +185,7 @@ const path = new THREE.Mesh(
   new THREE.MeshStandardMaterial({ color: 0xd8c28f, roughness: 1 })
 );
 path.rotation.x = -Math.PI / 2;
-path.position.set(0, 0.805, 0.2);
+path.position.set(0, 0.87, 0.2);
 world.add(path);
 
 // Tiny original island shop: bright awning, counter and a basket display.
