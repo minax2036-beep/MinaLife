@@ -39,11 +39,16 @@ scene.add(world);
 
 // Calm tropical sea.
 const water = new THREE.Mesh(
-  new THREE.PlaneGeometry(180, 180),
-  new THREE.MeshStandardMaterial({ color: 0x39b9ce, roughness: 0.72, metalness: 0.04 })
+  new THREE.CircleGeometry(90, 96),
+  new THREE.MeshBasicMaterial({
+    color: 0x39b9ce,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  })
 );
 water.rotation.x = -Math.PI / 2;
 water.position.y = -0.28;
+water.renderOrder = -1;
 world.add(water);
 
 function makeMaterial(color, roughness = 1) {
